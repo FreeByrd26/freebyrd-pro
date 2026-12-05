@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pricing | FreeByrd 3.0</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600&family=Montserrat:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{--ink:#3e3e3e;--muted:#6b6b6b;--line:#e1e1e1;--bg:#f9f9f9;--card:#fff;--accent:#0077ff;--accent2:#4eb3ea;--ok:#2e8b57}
+  *{box-sizing:border-box}
+  body{margin:0;font-family:Montserrat,Arial,sans-serif;color:var(--ink);background:var(--bg);line-height:1.55}
+  h1,h2,h3,.price{font-family:Oswald,Arial,sans-serif;font-weight:600;letter-spacing:.3px;margin:0}
+  header{background:#fff;border-bottom:1px solid var(--line)}
+  .nav{max-width:1080px;margin:0 auto;padding:18px 24px;display:flex;align-items:center;justify-content:space-between}
+  .logo{text-decoration:none;color:var(--ink);font-family:Oswald;font-size:26px;letter-spacing:1px;text-transform:uppercase}
+  .logo span{color:var(--accent)}
+  .nav a{color:var(--ink);text-decoration:none;font-size:13px;font-weight:600;text-transform:uppercase;letter-spacing:1px;margin-left:26px}
+  .wrap{max-width:1080px;margin:0 auto;padding:0 24px}
+  .hero{text-align:center;padding:64px 0 36px}
+  .hero h1{font-size:44px;text-transform:uppercase;line-height:1.1}
+  .hero p{max-width:640px;margin:16px auto 0;font-size:17px;color:var(--muted)}
+  .toggle{display:inline-flex;border:1px solid var(--line);border-radius:999px;background:#fff;padding:4px;margin-top:26px}
+  .toggle button{border:0;background:transparent;padding:8px 18px;border-radius:999px;font:600 13px Montserrat;color:var(--muted);cursor:pointer}
+  .toggle button.on{background:var(--ink);color:#fff}
+  .plans{display:grid;grid-template-columns:1fr 1fr;gap:28px;margin-top:40px}
+  .plan{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:34px 32px;position:relative}
+  .plan.feature{border-color:var(--accent);box-shadow:0 10px 40px rgba(0,119,255,.10)}
+  .tag{position:absolute;top:-13px;left:32px;background:var(--accent);color:#fff;font:600 11px Montserrat;letter-spacing:1.5px;text-transform:uppercase;padding:5px 12px;border-radius:999px}
+  .plan h2{font-size:28px;text-transform:uppercase}
+  .plan .who{color:var(--muted);margin:6px 0 20px;min-height:48px}
+  .price{font-size:54px;line-height:1}
+  .price small{font:500 15px Montserrat;color:var(--muted);margin-left:6px}
+  .from{font:600 12px Montserrat;letter-spacing:1.5px;text-transform:uppercase;color:var(--accent);margin-bottom:6px}
+  .alt{font-size:13px;color:var(--muted);margin-top:8px;min-height:20px}
+  ul.feat{list-style:none;padding:0;margin:26px 0 0}
+  ul.feat li{padding:9px 0 9px 30px;border-top:1px solid var(--line);position:relative;font-size:15px}
+  ul.feat li:before{content:"";position:absolute;left:0;top:14px;width:16px;height:16px;border-radius:50%;background:var(--accent2);
+    -webkit-mask:url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16"><path fill="none" stroke="black" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" d="M3 8.5l3 3 7-7"/></svg>') center/contain no-repeat;mask:url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16"><path fill="none" stroke="black" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" d="M3 8.5l3 3 7-7"/></svg>') center/contain no-repeat}
+  ul.feat li.plus:before{background:var(--accent)}
+  ul.feat li.no{color:#9a9a9a}
+  ul.feat li.no:before{background:#cfcfcf;-webkit-mask:url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16"><path stroke="black" stroke-width="2.4" stroke-linecap="round" d="M4 8h8"/></svg>') center/contain no-repeat;mask:url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16"><path stroke="black" stroke-width="2.4" stroke-linecap="round" d="M4 8h8"/></svg>') center/contain no-repeat}
+  .cta{display:block;text-align:center;margin-top:28px;padding:14px;border-radius:8px;font:600 14px Montserrat;letter-spacing:1px;text-transform:uppercase;text-decoration:none;border:2px solid var(--ink);color:var(--ink)}
+  .feature .cta{background:var(--accent);border-color:var(--accent);color:#fff}
+  section{padding:56px 0 0}
+  section h2.sec{font-size:30px;text-transform:uppercase;text-align:center}
+  section p.lead{text-align:center;color:var(--muted);max-width:640px;margin:10px auto 0}
+  table{width:100%;border-collapse:collapse;margin-top:30px;background:#fff;border:1px solid var(--line);border-radius:14px;overflow:hidden}
+  th,td{padding:16px 18px;text-align:left;border-top:1px solid var(--line);vertical-align:top;font-size:15px}
+  th{font:600 12px Montserrat;letter-spacing:1.5px;text-transform:uppercase;color:var(--muted);border-top:0;background:#fafafa}
+  td.p{font-family:Oswald;font-size:26px;white-space:nowrap}
+  td.p small{font:500 13px Montserrat;color:var(--muted)}
+  td.lvl{font-weight:600;white-space:nowrap}
+  .every{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:30px}
+  .every div{background:#fff;border:1px solid var(--line);border-radius:14px;padding:22px}
+  .every h3{font-size:18px;text-transform:uppercase;margin-bottom:6px}
+  .every p{margin:0;color:var(--muted);font-size:14px}
+  .faq{max-width:760px;margin:30px auto 0}
+  details{background:#fff;border:1px solid var(--line);border-radius:10px;padding:0 20px;margin-bottom:10px}
+  summary{cursor:pointer;padding:16px 0;font-weight:600;list-style:none}
+  summary::-webkit-details-marker{display:none}
+  details p{margin:0 0 16px;color:var(--muted)}
+  .note{text-align:center;color:var(--muted);font-size:13px;margin-top:22px}
+  footer{margin-top:70px;padding:30px 0;border-top:1px solid var(--line);text-align:center;color:var(--muted);font-size:13px}
+  @media (max-width:520px){.nav a:not(:last-child){display:none}.nav a{margin-left:0}}
+  @media (max-width:760px){.plans,.every{grid-template-columns:1fr}.hero h1{font-size:34px}.price{font-size:44px}th:nth-child(3),td:nth-child(3){display:none}}
+</style>
+</head>
+<body>
+<header><div class="nav"><a class="logo" href="../">Free<span>Byrd</span></a><nav><a href="../">Home</a><a href="#plans">Pricing</a><a href="#faq">FAQ</a><a href="../login/">Client portal</a></nav></div></header>
+
+<main class="wrap">
+  <div class="hero">
+    <h1>Simple pricing for FreeByrd 3.0</h1>
+    <p>Your site, your domain, your content, now on our new infrastructure. Two plans. Pick the one that matches how you use your site, and change any time.</p>
+    <div class="toggle" role="group" aria-label="Billing period">
+      <button class="on" data-period="mo">Monthly</button><button data-period="yr">Yearly &middot; 2 months free</button>
+    </div>
+  </div>
+
+  <div class="plans" id="plans">
+    <div class="plan">
+      <h2>Basic</h2>
+      <p class="who">For brochure and booking sites. Show your work, get found, let people reach you.</p>
+      <div class="from">&nbsp;</div>
+      <div class="price"><span data-mo="$29" data-yr="$290">$29</span><small data-mo="/ month" data-yr="/ year">/ month</small></div>
+      <div class="alt" data-mo="or $290 / year" data-yr="that is $24.17 / month">or $290 / year</div>
+      <ul class="feat">
+        <li>Fast, secure hosting with your own domain and HTTPS</li>
+        <li>All your pages, photos and links, exactly as they were</li>
+        <li>Contact, booking or intake form, if you want one, delivered to your inbox</li>
+        <li>Your leads kept in one list you can download any time</li>
+        <li>Edits and updates: send them to Cam, same as always</li>
+        <li>A second small page or landing page on the same plan</li>
+        <li class="no">Online payments (that is the Commerce plan)</li>
+      </ul>
+      <a class="cta" href="mailto:cameron@freebyrd.pro?subject=FreeByrd%203.0%20Basic">Choose Basic</a>
+    </div>
+
+    <div class="plan feature">
+      <div class="tag">For sites that sell</div>
+      <h2>Commerce</h2>
+      <p class="who">For sites that take payments: sessions, classes, memberships, programmes, products.</p>
+      <div class="from">Starting at</div>
+      <div class="price"><span data-mo="$59" data-yr="$590">$59</span><small data-mo="/ month" data-yr="/ year">/ month</small></div>
+      <div class="alt" data-mo="$59, $89 or $129 depending on what you sell (see below)" data-yr="$590, $890 or $1,290 / year depending on what you sell">$59, $89 or $129 depending on what you sell (see below)</div>
+      <ul class="feat">
+        <li>Everything in Basic</li>
+        <li class="plus">Buy and Book buttons that take payment: card, Apple Pay, Google Pay</li>
+        <li class="plus">Checkout by Stripe. Money goes straight to your bank, never through us</li>
+        <li class="plus">Memberships, monthly passes and payment plans</li>
+        <li class="plus">Every order and customer saved in your own list, with a confirmation email to you and the buyer</li>
+        <li class="plus">A thank-you page after purchase</li>
+        <li class="plus">Email newsletters for larger lists, set up for you</li>
+      </ul>
+      <a class="cta" href="mailto:cameron@freebyrd.pro?subject=FreeByrd%203.0%20Commerce">Choose Commerce</a>
+    </div>
+  </div>
+  <p class="note">Moving your site to FreeByrd 3.0 is free. No setup fee, no contract, cancel any time and keep a copy of your site.</p>
+
+  <section>
+    <h2 class="sec">Which Commerce level fits you?</h2>
+    <p class="lead">Price depends on how much you sell and how many sites you run. We start you at the lowest level that fits, and only move up when we build you something new.</p>
+    <table>
+      <thead><tr><th>Level</th><th>Price</th><th>What you sell</th><th>Good for</th></tr></thead>
+      <tbody>
+        <tr><td class="lvl">Starter</td><td class="p">$59<small> / mo</small></td><td>One site. Up to about five products or services, each a one-time payment.</td><td>A stylist selling a few mentoring packages. A yoga teacher with three class tiers.</td></tr>
+        <tr><td class="lvl">Growth</td><td class="p">$89<small> / mo</small></td><td>Two sites, or a bigger catalog, or anything recurring: memberships, monthly passes, payment plans. Includes a newsletter tool for lists over 500 people.</td><td>A dance studio with drop-ins, punchcards and an unlimited monthly pass. A salon plus a paid programme with pay-in-full and instalment options.</td></tr>
+        <tr><td class="lvl">Pro</td><td class="p">$129<small> / mo</small></td><td>Three or more sites, or a high-ticket programme with a payment plan, or an email list in the thousands. Newsletter tool set up and connected.</td><td>A brand with a salon site, a personal site, a mastermind and a coaching funnel.</td></tr>
+      </tbody>
+    </table>
+    <p class="note">Card processing is charged by Stripe at 2.9% + 30&cent; per sale, taken out of each payment. FreeByrd adds nothing on top.</p>
+  </section>
+
+  <section>
+    <h2 class="sec">Included with every plan</h2>
+    <div class="every">
+      <div><h3>Your domain</h3><p>yourname.com stays yours, at your registrar. We just point it at the new site. Your email is never touched.</p></div>
+      <div><h3>Your content</h3><p>Pages, photos, text and links come over as they were. Old links and bookmarks keep working.</p></div>
+      <div><h3>Your people</h3><p>Any contacts you collected are imported into your new list, and you can download them whenever you like.</p></div>
+      <div><h3>Fast and secure</h3><p>Static hosting with HTTPS. Nothing to update, nothing to patch, nothing to get hacked.</p></div>
+      <div><h3>Same-day fixes</h3><p>Something looks off after a change? Tell Cam and it is fixed the same day.</p></div>
+      <div><h3>A copy of your site</h3><p>Ask any time and we send you the full export. It is your site.</p></div>
+    </div>
+  </section>
+
+  <section id="faq">
+    <h2 class="sec">Questions</h2>
+    <div class="faq">
+      <details open><summary>I was paying more than this before. Why is it cheaper now?</summary><p>FreeByrd 3.0 runs on lighter, faster infrastructure that costs far less to operate, and we pass that on. You keep the same site and the same service.</p></details>
+      <details><summary>I have a form on my site. Do I need Commerce?</summary><p>No. Forms are part of Basic. Commerce is only for taking payments.</p></details>
+      <details><summary>Who gets the money when someone buys?</summary><p>You do. Payments run through a Stripe account in your name and land in your bank account. We never hold your money. Stripe's fee is 2.9% + 30&cent; per sale.</p></details>
+      <details><summary>Can I start on Basic and add Commerce later?</summary><p>Yes. Say the word and we switch on the buttons. You can move down again just as easily.</p></details>
+      <details><summary>I prepaid for the year. What happens?</summary><p>Your paid-up period is honoured in full. The new price starts at your renewal date, not before.</p></details>
+      <details><summary>How do I make changes to my site?</summary><p>Exactly as before: send them to Cam. Small text and photo changes are included.</p></details>
+      <details><summary>What if I want to leave?</summary><p>No contract. Cancel any time and we hand you a complete copy of your site to take wherever you like.</p></details>
+    </div>
+  </section>
+</main>
+
+<footer>&copy; 2026 FreeByrd &middot; Reno, NV &middot; <a href="mailto:cameron@freebyrd.pro" style="color:inherit">cameron@freebyrd.pro</a></footer>
+
+<script>
+  document.querySelectorAll('.toggle button').forEach(b=>b.addEventListener('click',()=>{
+    document.querySelectorAll('.toggle button').forEach(x=>x.classList.remove('on'));b.classList.add('on');
+    const p=b.dataset.period;document.querySelectorAll('[data-mo]').forEach(el=>{el.textContent=el.dataset[p];});
+  }));
+</script>
+</body>
+</html>
